@@ -74,4 +74,4 @@ Windows PowerShell 5.1 は BOM なし UTF-8 の日本語を壊して読む。
 
 ## このあと
 
-画像フォルダを Linux へ渡し、[スクリーンショットから PDF](11-screenshot-to-pdf.md) の 2 以降（PDF 化 → OCR → `read_books.py`）へ進む。
+画像フォルダを Linux へ渡し、[スクリーンショットから PDF](11-screenshot-to-pdf.md) の 2 以降（PDF 化 → OCR → `read_books_local.py`）へ進む。

@@ -30,8 +30,8 @@ process_pdf() {
   else
     cp -f "$pdf" "$ocr"
   fi
-  if ! bash run.sh read_books.py "$ocr" --interval 0 2>&1 | tee -a "$log"; then
-    echo "read_books failed for $name" | tee -a "$log"
+  if ! bash run.sh read_books_local.py "$ocr" --interval 0 2>&1 | tee -a "$log"; then
+    echo "read_books_local failed for $name" | tee -a "$log"
     return 1
   fi
   echo "finished PDF $name at $(date -Is)" | tee -a "$log"

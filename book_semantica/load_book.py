@@ -46,11 +46,14 @@ def summary_path(book_key: str, repo_root: Path | None = None) -> Path:
     root = Path(repo_root) if repo_root is not None else REPO_ROOT
     summaries = root / "book_analysis" / "summaries"
     matches = sorted(summaries.glob(f"{book_key}_final_*.md"))
-    if not matches:
-        raise FileNotFoundError(
-            f"no final summary for {book_key} under {summaries}"
-        )
-    return matches[-1]
+    if matches:
+        return matches[-1]
+    upstream_final = summaries / f"{book_key}_final.md"
+    if upstream_final.is_file():
+        return upstream_final
+    raise FileNotFoundError(
+        f"no final summary for {book_key} under {summaries}"
+    )
 
 
 def count_knowledge(book_key: str, repo_root: Path | None = None) -> int:

@@ -9,7 +9,9 @@ PDF の各ページから本文を取り出し、LLM に知識点を抽出させ
 
 ## 入口の違い
 
-`read_books.py` は PDF パスを引数に取る入口である。
+`read_books.py` は upstream 本体の入口（無改変）で、PDF / EPUB / Word / Markdown / テキストや複数の API / CLI バックエンドに対応する。
+
+`read_books_local.py` はこの fork 固有の入口で、PDF パスを引数に取る。
 読むファイルは引数で渡す。既定は全書である。
 試しに先頭だけ読むときは `--pages 60` を付ける。
 

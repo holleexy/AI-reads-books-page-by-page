@@ -4,7 +4,7 @@ import importlib
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from read_books import BookConfig
+from read_books_local import BookConfig
 
 
 def test_analysis_interval_none_disables_interval():

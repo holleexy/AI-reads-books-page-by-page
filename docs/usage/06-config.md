@@ -1,6 +1,6 @@
 # 設定一覧
 
-定数と `BookConfig` は `read_books.py` 先頭付近にある。
+定数と `BookConfig` は `read_books_local.py` 先頭付近にある。
 環境変数はクライアント、モデル上書き、バッチ並列数である。
 
 ## 環境変数
@@ -17,7 +17,7 @@
 | `XAI_FALLBACK_MODEL` | レート制限時。既定 `grok-4.5` |
 | `MAX_BOOK_WORKERS` | バッチの同時冊数。既定 `2` |
 
-## `read_books.py` の引数
+## `read_books_local.py` の引数
 
 | 引数 | 役割 |
 | --- | --- |
@@ -25,7 +25,7 @@
 | `--pages N` | 先頭 N ページだけ。省略時は全書 |
 | `--interval N` | 区間要約の間隔。既定 20。`0` で最終要約だけ |
 
-## `read_books.py` の定数
+## `read_books_local.py` の定数
 
 | 名前 | いまの値 | 役割 |
 | --- | --- | --- |

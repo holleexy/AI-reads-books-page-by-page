@@ -38,7 +38,7 @@ export XAI_API_KEY='...'   # あれば最優先。OAuth だけなら不要
 
 ## PDF の置き場所
 
-単冊はプロジェクト直下のファイル名を `read_books.py` の `pdf_name` に書く。
+単冊は `./run.sh read_books_local.py <PDF>` の引数に渡す。
 サンプルとして `meditations.pdf` と `infinite_math.pdf` がある。
 
 バッチは `kindle_pdfs/*.pdf` だけを見る。

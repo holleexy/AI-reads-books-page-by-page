@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import read_books
+import read_books_local as read_books
 
 
 class LlmClientTests(unittest.TestCase):

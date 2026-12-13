@@ -70,17 +70,17 @@ class RunOptionsTests(unittest.TestCase):
 
 class MainTests(unittest.TestCase):
     def test_main_processes_given_pdf_without_waiting(self):
-        import read_books
+        import read_books_local
         from unittest.mock import patch
 
         with tempfile.TemporaryDirectory() as tmp:
             pdf = Path(tmp) / "book.pdf"
             pdf.write_bytes(b"%PDF")
-            with patch.object(read_books, "create_client") as create:
-                with patch.object(read_books, "process_book") as process:
+            with patch.object(read_books_local, "create_client") as create:
+                with patch.object(read_books_local, "process_book") as process:
                     with patch("builtins.input", side_effect=AssertionError("should not wait")):
                         create.return_value = object()
-                        read_books.main([str(pdf), "--pages", "10"])
+                        read_books_local.main([str(pdf), "--pages", "10"])
         process.assert_called_once()
         config = process.call_args.args[1]
         self.assertEqual(config.pdf_path, pdf.resolve())

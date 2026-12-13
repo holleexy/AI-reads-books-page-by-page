@@ -12,7 +12,7 @@ load_dotenv()  # local .env
 load_dotenv(Path.home() / "obsidian-work" / ".env")  # fallback
 
 sys.path.insert(0, str(Path(__file__).parent))
-from read_books import BookConfig, create_client, process_book
+from read_books_local import BookConfig, create_client, process_book
 from termcolor import colored
 
 KINDLE_PDFS_DIR = Path("kindle_pdfs")

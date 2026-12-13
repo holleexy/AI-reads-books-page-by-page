@@ -15,7 +15,7 @@ class RunOptions:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        prog="read_books.py",
+        prog="read_books_local.py",
         description="Extract knowledge from PDF books with xAI Grok.",
     )
     parser.add_argument(

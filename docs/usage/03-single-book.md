@@ -1,18 +1,18 @@
 # 1 冊（または複数冊）を読む
 
-入口は `read_books.py` である。PDF のパスを引数に渡す。
+入口は `read_books_local.py` である。PDF のパスを引数に渡す。
 
 ## 手順
 
 ```bash
-./run.sh read_books.py /path/to/book.pdf
+./run.sh read_books_local.py /path/to/book.pdf
 ```
 
 複数冊やディレクトリも渡せる。
 
 ```bash
-./run.sh read_books.py a.pdf b.pdf
-./run.sh read_books.py kindle_pdfs/
+./run.sh read_books_local.py a.pdf b.pdf
+./run.sh read_books_local.py kindle_pdfs/
 ```
 
 ディレクトリは直下の `*.pdf` だけを読む。サブディレクトリは見ない。
@@ -28,7 +28,7 @@ Enter 待ちは無い。既定は全書である。
 先頭 60 ページの試し読みは次である。
 
 ```bash
-./run.sh read_books.py meditations.pdf --pages 60
+./run.sh read_books_local.py meditations.pdf --pages 60
 ```
 
 ## 途中で止めたとき

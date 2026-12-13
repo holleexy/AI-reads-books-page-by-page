@@ -6,7 +6,7 @@ Hermes の作業記録（`semantica-knowledge-work.json`、ポート 8766）に�
 Semantica 0.6.5 は Hermes の venv にある。
 このリポジトリの `.venv` へ `pip install semantica` しない。
 
-`read_books.py` は変えない。
+`read_books.py` / `read_books_local.py` は変えない。
 要約ができたあと、グラフ化は別ステップとして `plan` / `batch` / `run` を回す。
 完了後フックは無い。
 
@@ -54,7 +54,7 @@ source と target が同じ辺は、別名かどうかにかかわらず知識�
 
 起動スクリプトは Semantica の Python（既定は `/var/lib/happy/.local/share/semantica/venv/bin/python`）を使う。
 このリポジトリの `.venv` の site-packages は Semantica の `PYTHONPATH` に足さない。
-認証は `read_books.py` と同じ順である。
+認証は `read_books_local.py` と同じ順である。
 
 1. すでに入っている `XAI_API_KEY`
 2. Hermes の xAI OAuth（このリポの `.venv` で `xai_oauth` を呼び、取れたトークンを子プロセスの `XAI_API_KEY` にする）

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wait for uploaded Kindle page images, then PDF -> OCR -> read_books.py.
+# Wait for uploaded Kindle page images, then PDF -> OCR -> read_books_local.py.
 set -euo pipefail
 ROOT="/opt/AI-reads-books-page-by-page"
 DIR="$ROOT/kindle_pages"
@@ -50,6 +50,6 @@ fi
 /usr/bin/ocrmypdf -l jpn+eng --skip-text --jobs 4 "$PDF" "$OCR" 2>&1 | tee -a "$LOG"
 
 echo "reading book" | tee -a "$LOG"
-bash run.sh read_books.py "$OCR" --interval 0 2>&1 | tee -a "$LOG"
+bash run.sh read_books_local.py "$OCR" --interval 0 2>&1 | tee -a "$LOG"
 echo "finished at $(date -Is)" | tee -a "$LOG"
 ls -l "$ROOT/book_analysis/summaries/"*kindle_pages* 2>/dev/null | tee -a "$LOG" || true

@@ -1,7 +1,19 @@
-# Source PDFs (too large for git)
+# Upstream
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store
+
+# --- Local overrides ---
+# Note: upstream ignores all of book_analysis/, but this fork tracks
+# knowledge_bases, final summaries, and semantica artifacts in git.
+
+# Source books and PDFs (too large for git)
 kindle_pdfs/
 kindle_pages/
 book_analysis/pdfs/
+book_analysis/books/
 *.pdf
 
 # Temporary processing state
@@ -11,14 +23,8 @@ book_analysis/knowledge_bases/*_status.json
 # Intermediate summaries (only final summaries needed downstream)
 book_analysis/summaries/*_interval_*
 
-# Python
-__pycache__/
-*.pyc
-.pytest_cache/
-.venv/
+# Local OCR deps, upload tokens, and run logs
 .ocr-deps/
-
-# Upload tokens and run logs
 book_analysis/logs/
 
 # Environment

@@ -203,7 +203,7 @@ class ResolveAccessTokenTests(unittest.TestCase):
 
 class CreateClientOAuthTests(unittest.TestCase):
     def test_prefers_oauth_over_cursor(self):
-        import read_books
+        import read_books_local as read_books
 
         token = fake_jwt(exp=int(time.time()) + 3600)
         env = {"CURSOR_API_KEY": "crsr-test-key"}
@@ -217,7 +217,7 @@ class CreateClientOAuthTests(unittest.TestCase):
         self.assertIn("api.x.ai", client.base_url)
 
     def test_api_key_still_wins(self):
-        import read_books
+        import read_books_local as read_books
 
         env = {"XAI_API_KEY": "xai-test-key", "CURSOR_API_KEY": "crsr-test-key"}
         with patch.dict(os.environ, env, clear=False):

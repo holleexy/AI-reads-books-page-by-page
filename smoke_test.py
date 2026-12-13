@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pathlib import Path
 import fitz
-from read_books import BookConfig, create_client, process_page, PRIMARY_MODEL
+from read_books_local import BookConfig, create_client, process_page, PRIMARY_MODEL
 
 def main():
     client = create_client()

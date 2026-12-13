@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from read_books import should_skip_locally
+from read_books_local import should_skip_locally
 
 
 def test_blank_page():

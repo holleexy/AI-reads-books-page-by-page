@@ -87,6 +87,15 @@ class LoadFromFilesTests(unittest.TestCase):
             text = load_book.load_summary("demo", repo_root=root)
         self.assertEqual(text, "新しい要約")
 
+    def test_load_summary_supports_upstream_final_filename(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            summaries = root / "book_analysis" / "summaries"
+            summaries.mkdir(parents=True)
+            (summaries / "demo_final.md").write_text("upstream 要約", encoding="utf-8")
+            text = load_book.load_summary("demo", repo_root=root)
+        self.assertEqual(text, "upstream 要約")
+
     def test_missing_knowledge_raises(self):
         with TemporaryDirectory() as tmp:
             with self.assertRaises(FileNotFoundError):

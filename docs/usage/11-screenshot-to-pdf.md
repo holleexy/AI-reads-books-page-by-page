@@ -6,7 +6,7 @@ DeDRM は使わない。画面に出ているページを画像として撮り�
 
 ## このツールが要求すること
 
-`read_books.py` は各ページの **文字** を `get_text()` で取る。
+`read_books_local.py` は各ページの **文字** を `get_text()` で取る。
 スクリーンショットをそのまま繋いだ PDF は画像しか持たないので、ほぼ全部ローカルスキップになる。
 
 必要な流れは次である。
@@ -14,7 +14,7 @@ DeDRM は使わない。画面に出ているページを画像として撮り�
 1. ページ画像を撮る（Windows の Kindle アプリ）
 2. 画像をファイル名順で 1 つの PDF にする
 3. OCR して文字レイヤを乗せる
-4. `./run.sh read_books.py` に渡す
+4. `./run.sh read_books_local.py` に渡す
 
 ## 1. 撮影
 
@@ -45,5 +45,5 @@ ocrmypdf -l jpn+eng --skip-text kindle_pdfs/book.pdf kindle_pdfs/book.ocr.pdf
 ## 4. 読む
 
 ```bash
-./run.sh read_books.py kindle_pdfs/book.ocr.pdf --interval 0
+./run.sh read_books_local.py kindle_pdfs/book.ocr.pdf --interval 0
 ```

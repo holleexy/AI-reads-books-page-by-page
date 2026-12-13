@@ -36,7 +36,7 @@ access token の期限切れ後、refresh が 400/401 なら Hermes 側で xAI �
 
 ## Enter 待ちのまま進まない
 
-`read_books.py` に PDF を渡した場合は Enter 待ちは無い。
+`read_books_local.py` に PDF を渡した場合は Enter 待ちは無い。
 引数無しで起動すると使い方を出して終了する。
 
 ## ページが黄色い skip ばかり

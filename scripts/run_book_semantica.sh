@@ -43,7 +43,7 @@ if [[ -z "${BWS_ACCESS_TOKEN:-}" ]]; then
   done
 fi
 
-# Resolve XAI_API_KEY the same way read_books.py does (env, then Hermes OAuth).
+# Resolve XAI_API_KEY the same way read_books_local.py does (env, then Hermes OAuth).
 # Uses this repo's .venv only in a child process. Does not add .venv site-packages
 # to the Semantica PYTHONPATH. Does not print the token.
 if [[ -z "${XAI_API_KEY:-}" && -x "${PWD}/.venv/bin/python3" ]]; then

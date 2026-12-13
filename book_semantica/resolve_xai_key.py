@@ -1,4 +1,4 @@
-"""Resolve an xAI token the same way read_books.py does.
+"""Resolve an xAI token the same way read_books_local.py does.
 
 Stdout is the token only. Logs go to stderr. Do not print the token elsewhere.
 """

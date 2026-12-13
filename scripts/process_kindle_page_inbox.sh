@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Process each kindle_pages/<book>/ inbox: PDF -> OCR -> read_books.py.
+# Process each kindle_pages/<book>/ inbox: PDF -> OCR -> read_books_local.py.
 # Same receive URL can hold multiple zips; each zip name is a folder.
 set -euo pipefail
 ROOT="/opt/AI-reads-books-page-by-page"
@@ -24,8 +24,8 @@ process_book() {
     return 1
   fi
   /usr/bin/ocrmypdf -l jpn+eng --skip-text --jobs 4 "$pdf" "$ocr" 2>&1 | tee -a "$log"
-  if ! bash run.sh read_books.py "$ocr" --interval 0 2>&1 | tee -a "$log"; then
-    echo "read_books failed for $name" | tee -a "$log"
+  if ! bash run.sh read_books_local.py "$ocr" --interval 0 2>&1 | tee -a "$log"; then
+    echo "read_books_local failed for $name" | tee -a "$log"
     return 1
   fi
   python3 - "$dir" "$name" "$ocr" <<'PY'
